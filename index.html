@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - Arif Erol</title>
+    <!-- Tailwind CSS (Tasarım Çatısı) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (İkonlar için) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: black;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- GALAKSİ ARKA PLAN ANİMASYONU --- */
+        .galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        /* Yıldız katmanları oluşturma */
+        .stars::after {
+            content: " ";
+            position: absolute;
+            top: 2000px;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow: 
+                100px 200px #FFF, 300px 500px #FFF, 500px 100px #FFF, 
+                800px 300px #FFF, 100px 800px #FFF, 1200px 400px #FFF,
+                400px 900px #FFF, 700px 600px #FFF, 1500px 200px #FFF,
+                1100px 800px #FFF, 200px 400px #FFF, 600px 50px #FFF,
+                900px 100px #FFF, 1300px 700px #FFF, 50px 50px #FFF;
+            animation: animStar 50s linear infinite;
+        }
+        
+        .stars2::after {
+            content: " ";
+            position: absolute;
+            top: 2000px;
+            width: 2px;
+            height: 2px;
+            background: transparent;
+            box-shadow: 
+                150px 250px #FFF, 350px 550px #FFF, 550px 150px #FFF, 
+                850px 350px #FFF, 150px 850px #FFF, 1250px 450px #FFF,
+                450px 950px #FFF, 750px 650px #FFF, 1550px 250px #FFF;
+            animation: animStar 100s linear infinite;
+        }
+
+        .stars3::after {
+            content: " ";
+            position: absolute;
+            top: 2000px;
+            width: 3px;
+            height: 3px;
+            background: transparent;
+            box-shadow: 
+                200px 300px #FFF, 400px 600px #FFF, 600px 200px #FFF, 
+                900px 400px #FFF, 200px 900px #FFF, 1300px 500px #FFF;
+            animation: animStar 150s linear infinite;
+        }
+
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* --- CAM (GLASSMORPHISM) EFEKTİ --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* İnput Stilleri */
+        .custom-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .custom-input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #a855f7; /* Mor highlight */
+            outline: none;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+        .custom-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Sosyal Medya İkon Hover Efektleri */
+        .social-link {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-link:hover {
+            transform: translateY(-5px);
+        }
+        .social-link.instagram:hover { color: #E1306C; }
+        .social-link.twitter:hover { color: #1DA1F2; } /* X/Twitter */
+        .social-link.linkedin:hover { color: #0077b5; }
+        .social-link.youtube:hover { color: #FF0000; }
+        .social-link.facebook:hover { color: #1877F2; }
+
+        /* Sunucu Uyarısı */
+        #serverWarning {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Galaksi Arka Planı -->
+    <div class="galaxy-bg">
+        <div class="stars"></div>
+        <div class="stars2"></div>
+        <div class="stars3"></div>
+    </div>
+
+    <!-- Ana Konteyner -->
+    <div class="container mx-auto px-4 py-8 flex justify-center items-center relative z-10">
+        
+        <!-- Form Kartı -->
+        <div class="glass-card w-full max-w-lg rounded-2xl p-8 md:p-10 transform transition duration-500 hover:scale-[1.01]">
+            
+            <div class="text-center mb-6">
+                <h2 class="text-3xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-2">
+                    İletişime Geçin
+                </h2>
+                <p class="text-gray-300 text-sm">Sorularınız veya iş birlikleri için bana ulaşın.</p>
+            </div>
+
+            <!-- Akıllı Uyarı Alanı -->
+            <div id="serverWarning" class="mb-5 p-4 rounded-lg text-sm bg-yellow-500/20 text-yellow-200 border border-yellow-500/30">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+                    <div>
+                        <strong>Yerel Dosya Modu:</strong>
+                        <p class="mt-1 opacity-90">Bu dosyayı doğrudan açtığınız için web üzerinden gönderim yapılamaz. Form "Mail Gönder" modunda çalışacaktır. Web gönderimi için dosyayı bir sunucuya yüklemelisiniz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="webInfo" class="hidden mb-4 p-3 rounded-lg text-xs text-center bg-blue-500/20 text-blue-200 border border-blue-500/30">
+                <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Web Modu Aktif: Mesajınız sunucu üzerinden iletilecektir.
+            </div>
+
+            <!-- FORM BAŞLANGICI -->
+            <form id="contactForm" class="space-y-5" action="https://formsubmit.co/ariferol@ariferol.com" method="POST" target="_blank">
+                
+                <!-- Ayarlar -->
+                <input type="hidden" name="_subject" value="İletişim Formundan Mesaj Var">
+                <input type="hidden" name="_captcha" value="true"> 
+                <input type="hidden" name="_template" value="table">
+                
+                <!-- Ad Soyad -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Adınız Soyadınız</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-user text-gray-400"></i>
+                        </div>
+                        <input type="text" id="name" name="name" required 
+                            class="custom-input w-full pl-10 pr-3 py-3 rounded-lg" 
+                            placeholder="Örn: Arif Erol">
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-1">E-Posta Adresi</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-envelope text-gray-400"></i>
+                        </div>
+                        <input type="email" id="email" name="email" required 
+                            class="custom-input w-full pl-10 pr-3 py-3 rounded-lg" 
+                            placeholder="mail@ornek.com">
+                    </div>
+                </div>
+
+                <!-- Telefon -->
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-300 mb-1">Cep Telefonu</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-phone text-gray-400"></i>
+                        </div>
+                        <input type="tel" id="phone" name="phone" required 
+                            class="custom-input w-full pl-10 pr-3 py-3 rounded-lg" 
+                            placeholder="05XX XXX XX XX">
+                    </div>
+                </div>
+
+                <!-- Mesaj -->
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Mesajınız</label>
+                    <div class="relative">
+                        <div class="absolute top-3 left-3 pointer-events-none">
+                            <i class="fa-solid fa-comment text-gray-400"></i>
+                        </div>
+                        <textarea id="message" name="message" rows="4" required 
+                            class="custom-input w-full pl-10 pr-3 py-3 rounded-lg resize-none" 
+                            placeholder="Mesajınızı buraya yazın..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Gönder Butonu -->
+                <button type="submit" id="submitBtn"
+                    class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg transform transition hover:scale-[1.02] active:scale-95 duration-200 flex justify-center items-center gap-2">
+                    <span id="btnText">GÖNDER</span>
+                    <i id="btnIcon" class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+            <!-- Ayırıcı Çizgi -->
+            <div class="my-8 border-t border-gray-600 opacity-50"></div>
+
+            <!-- Sosyal Medya İkonları -->
+            <div class="text-center">
+                <p class="text-sm text-gray-400 mb-4">Beni Takip Edin</p>
+                <div class="flex justify-center space-x-6 text-2xl">
+                    
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/ariferol" target="_blank" class="social-link instagram text-gray-300" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <!-- X (Twitter) -->
+                    <a href="https://x.com/ariferol08" target="_blank" class="social-link twitter text-gray-300" title="X / Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <!-- Linkedin -->
+                    <a href="https://www.linkedin.com/in/arif-erol-8b36bb47/" target="_blank" class="social-link linkedin text-gray-300" title="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                    <!-- Youtube -->
+                    <a href="https://www.youtube.com/@ArifErol" target="_blank" class="social-link youtube text-gray-300" title="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/ariferol" target="_blank" class="social-link facebook text-gray-300" title="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Sayfa yüklendiğinde protokolü kontrol et
+        window.addEventListener('DOMContentLoaded', () => {
+            const isLocal = window.location.protocol === 'file:';
+            const serverWarning = document.getElementById('serverWarning');
+            const webInfo = document.getElementById('webInfo');
+            const form = document.getElementById('contactForm');
+
+            if (isLocal) {
+                // Eğer yerel dosya ise (file://), uyarıyı göster ve form davranışını mailto'ya çevir
+                serverWarning.style.display = 'block';
+                // Formun otomatik gönderim özelliğini (action) iptal et
+                form.removeAttribute('action');
+                form.removeAttribute('target');
+                form.removeAttribute('method');
+                // Manuel gönderim fonksiyonunu ekle
+                form.onsubmit = sendViaMailClient;
+            } else {
+                // Eğer sunucuda ise (http://), web modunu göster ve varsayılan action'ı koru
+                webInfo.classList.remove('hidden');
+                // Buton animasyonunu ekle
+                form.onsubmit = handleWebSubmit;
+            }
+        });
+
+        // WEB MODU: FormSubmit servisi kullanılır
+        function handleWebSubmit() {
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            
+            btnText.innerText = "YÖNLENDİRİLİYOR...";
+            btnIcon.className = "fa-solid fa-spinner fa-spin";
+            submitBtn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                btnText.innerText = "TEKRAR GÖNDER";
+                btnIcon.className = "fa-solid fa-paper-plane";
+                submitBtn.classList.remove('opacity-75');
+            }, 3000);
+        }
+
+        // YEREL MOD: Mailto kullanılır (Fallback)
+        function sendViaMailClient(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            const recipient = "ariferol@ariferol.com";
+            const subject = "İletişim Formundan mesaj var";
+            const body = `Merhaba, web formundan yeni mesaj:%0D%0A%0D%0A` +
+                         `👤 Ad Soyad: ${name}%0D%0A` +
+                         `📧 E-posta: ${email}%0D%0A` +
+                         `📞 Telefon: ${phone}%0D%0A%0D%0A` +
+                         `📝 Mesaj:%0D%0A${message}`;
+
+            window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
